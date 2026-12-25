@@ -254,7 +254,7 @@ install_macos() {
 
   # Plain formulas named like the component, nothing to configure
   local tool
-  for tool in just go helm crane; do
+  for tool in just go helm crane gh; do
     if should_install_component "$tool"; then
       echo "=== $tool ==="
       install_brew_for "$tool" "$tool"
@@ -372,12 +372,15 @@ uninstall_macos() {
   fi
 
   local tool
-  for tool in just go helm crane; do
+  for tool in just go helm crane gh; do
     if should_install_component "$tool"; then
       echo "=== $tool ==="
       uninstall_brew_for "$tool"
       if [ "$tool" = "go" ] && [ -d "$HOME/go" ]; then
         echo "  Note: ~/go (module cache, installed binaries) is kept"
+      fi
+      if [ "$tool" = "gh" ] && [ -d "$HOME/.config/gh" ]; then
+        echo "  Note: ~/.config/gh (login, config) is kept"
       fi
       echo ""
     fi

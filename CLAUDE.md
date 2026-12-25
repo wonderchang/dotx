@@ -43,7 +43,7 @@ Cross-platform dotfiles management tool for **macOS** and **Ubuntu/Debian** usin
 
 **Minimal components:** `vim`, `git`, `tmux`, `htop`, `bash`
 **Basic components (default):** minimal + `nvm`, `pyenv`, `pipx`, `uv`, `rust`, `claude`
-**Optional components (only when named):** `gcloud`, `aws`, `lima`, `docker`, `just`, `go`, `helm`, `crane`
+**Optional components (only when named):** `gcloud`, `aws`, `lima`, `docker`, `just`, `go`, `helm`, `crane`, `gh`
 **Keywords:** `minimal` (minimal set + minimal profile), `basic` (the default set), `all` (basic + optional)
 
 ## Directory Structure
@@ -70,7 +70,7 @@ dotx/
     ├── shell.sh                    # Shell switching
     ├── components.sh               # Minimal/basic/optional tiers, selection, profile
     ├── sudo.sh                     # One-time password prompt + sudo keepalive
-    ├── marker.sh                   # "dotx installed this" markers (nvm, pyenv, uv, rust; just, go, helm, crane on Ubuntu)
+    ├── marker.sh                   # "dotx installed this" markers (nvm, pyenv, uv, rust; just, go, helm, crane, gh on Ubuntu)
     └── symlink.sh                  # Symlink management
 ```
 
@@ -129,7 +129,7 @@ fi
 - `aws` is the Homebrew formula `awscli` (v2, `aws` + `aws_completer` in Homebrew's bin); `~/.aws` is never touched. Completion for both platforms is registered in `common/bash/.bashrc` via `complete -C aws_completer aws`
 - `lima` is the Homebrew formula `lima` (Virtualization.framework by default); `~/.lima` (VM instances) is never touched, uninstall warns if instances exist. Completion for both platforms comes from `source <(limactl completion bash)` in `common/bash/.bashrc`
 - `docker` (`docker.sh`) is colima + the Homebrew `docker` CLI with `docker-compose`, `docker-buildx` and `docker-credential-helper`, not Docker Desktop (its cask needs sudo in the postflight, the first launch must be clicked through, and it is paid for larger companies) and not Lima's own docker template (rootless; colima is rootful like Docker Desktop and sets the docker context itself). A colima `default` profile is created only when none exists (vz, virtiofs, Rosetta, `DOTX_COLIMA_CPU/MEMORY/DISK`, default 4/8/100) and only a profile dotx created is deleted on uninstall; `~/.docker/config.json` gets `cliPluginsExtraDirs` (Homebrew's plugin dir) and `credsStore: osxkeychain`, merged with python3 when the file exists. colima is not started at login (note printed: `brew services start colima`). Installed after lima and uninstalled before it because colima depends on the lima formula; `uninstall_brew_for` keeps a formula that another installed formula still uses
-- `just`, `go`, `helm`, `crane` are the Homebrew formulas of the same name (`install_brew_for <tool> <tool>`, one loop in `setup.sh`). `~/go` is never touched. No shell completion is wired up for them
+- `just`, `go`, `helm`, `crane`, `gh` are the Homebrew formulas of the same name (`install_brew_for <tool> <tool>`, one loop in `setup.sh`). `~/go` and `~/.config/gh` (login) are never touched. `gh` is what the credential helper in `.gitconfig.macos` calls; run `gh auth login` once after installing. No shell completion is wired up for them
 
 **Ubuntu specifics:**
 - Runs `apt-get update` and installs the base prerequisites `curl` and `git` first (via `apt.sh`, never removed); the `git` component only manages `.gitconfig` and never removes the git package. There is no compiler in the base set: `build-essential` is a declared dependency of `rust` (`RUST_BUILD_DEPS`) and `pyenv` (first entry of `PYENV_BUILD_DEPS`) in `setup.sh`, so a minimal machine that later runs `./bootstrap.sh rust` gets it too, and it goes away when the last of the two is uninstalled
@@ -139,7 +139,7 @@ fi
 - `lima` extracts the latest GitHub release tarball (`lima.sh`, version from the `/releases/latest` redirect, no API call) into `~/.local/lima` and symlinks `bin/*` into `~/.local/bin`; QEMU (`qemu-system-x86` or `qemu-system-arm`, `qemu-utils`) comes from APT and is removed on uninstall if dotx installed it. `~/.lima` (VM instances) is never touched
 - `gcloud` comes from Google's APT repo (`gcloud.sh`): signing key in `/usr/share/keyrings/cloud.google.gpg`, source list in `/etc/apt/sources.list.d/google-cloud-sdk.list`, package `google-cloud-cli`; the APT build disables `gcloud components`, add-ons are `google-cloud-cli-*` packages and are all removed on uninstall together with the key and source list
 - `docker` comes from Docker's APT repo (`docker.sh`, per docs.docker.com/engine/install/ubuntu): key in `/etc/apt/keyrings/docker.asc`, source list `/etc/apt/sources.list.d/docker.list` for the running release's codename (falls back to `noble` with a warning when Docker has no repo for it yet), packages `docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin` via the manifest; the user is added to the `docker` group (needs a new login; removed on uninstall if dotx added it). `/var/lib/docker` and `/var/lib/containerd` are kept with a note
-- `just`, `go`, `helm`, `crane` share one script (`cli-tools.sh install|uninstall <tool>`): the latest official release tarball goes into `~/.local/<tool>`, its commands are symlinked into `~/.local/bin`, no sudo and no APT. A tool already on the machine is skipped, and only one with dotx's marker (`utils/marker.sh`) is removed. `~/go` is never touched
+- `just`, `go`, `helm`, `crane`, `gh` share one script (`cli-tools.sh install|uninstall <tool>`): the latest official release tarball goes into `~/.local/<tool>`, its commands are symlinked into `~/.local/bin`, no sudo and no APT. A tool already on the machine is skipped, and only one with dotx's marker (`utils/marker.sh`) is removed. `~/go` and `~/.config/gh` are never touched
 
 ### Dry-Run Support
 
@@ -177,11 +177,11 @@ fi
 - `~/.claude/CLAUDE.md` → `common/claude/CLAUDE.md`, `~/.claude/rules` → `common/claude/rules/` (basic tier; personal Claude Code instructions)
 - `~/ccrc/CLAUDE.md` (or `$DOTX_CCRC_DIR/CLAUDE.md`) → `common/claude/ccrc/CLAUDE.md` (basic tier; Remote Control hub controller instructions)
 
-**macOS packages (Homebrew):** bash, tmux, htop, pipx, gcloud-cli (cask), awscli, lima, colima + docker + docker-compose + docker-buildx + docker-credential-helper, just, go, helm, crane
+**macOS packages (Homebrew):** bash, tmux, htop, pipx, gcloud-cli (cask), awscli, lima, colima + docker + docker-compose + docker-buildx + docker-credential-helper, just, go, helm, crane, gh
 
 **Ubuntu packages (APT):** curl, git (base prerequisites), vim, tmux, htop, pipx, build-essential (rust, pyenv), pyenv build libraries, google-cloud-cli (from Google's APT repo), unzip (for the aws installer), qemu-system-x86/arm + qemu-utils (for lima), docker-ce + docker-ce-cli + containerd.io + docker-buildx-plugin + docker-compose-plugin (from Docker's APT repo)
 
-**Ubuntu user-level installs:** aws → `~/.local/aws-cli` with `aws`/`aws_completer` in `~/.local/bin` (official AWS installer, no sudo); lima → `~/.local/lima` (GitHub release tarball) with `bin/*` symlinked into `~/.local/bin`; just, go, helm, crane → `~/.local/<tool>` (official release tarballs) with their commands symlinked into `~/.local/bin`
+**Ubuntu user-level installs:** aws → `~/.local/aws-cli` with `aws`/`aws_completer` in `~/.local/bin` (official AWS installer, no sudo); lima → `~/.local/lima` (GitHub release tarball) with `bin/*` symlinked into `~/.local/bin`; just, go, helm, crane, gh → `~/.local/<tool>` (official release tarballs) with their commands symlinked into `~/.local/bin`
 
 ## Important Notes
 
