@@ -33,7 +33,7 @@
 
 MINIMAL_COMPONENTS=(vim git tmux htop bash)
 BASIC_COMPONENTS=(vim git tmux htop bash nvm pyenv pipx uv rust claude)
-OPTIONAL_COMPONENTS=(gcloud aws lima docker)
+OPTIONAL_COMPONENTS=(gcloud aws lima docker just go helm crane gh)
 DOTX_PROFILE_FILE="$HOME/.local/state/dotx/profile"
 
 # _in_list needle [item...]

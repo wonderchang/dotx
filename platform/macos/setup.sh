@@ -252,6 +252,16 @@ install_macos() {
     bash "$SCRIPT_DIR/docker.sh" install
   fi
 
+  # Plain formulas named like the component, nothing to configure
+  local tool
+  for tool in just go helm crane gh; do
+    if should_install_component "$tool"; then
+      echo "=== $tool ==="
+      install_brew_for "$tool" "$tool"
+      echo ""
+    fi
+  done
+
   echo "========================================"
   echo "  ✓ macOS Setup Complete!"
   echo "========================================"
@@ -360,6 +370,21 @@ uninstall_macos() {
     fi
     echo ""
   fi
+
+  local tool
+  for tool in just go helm crane gh; do
+    if should_install_component "$tool"; then
+      echo "=== $tool ==="
+      uninstall_brew_for "$tool"
+      if [ "$tool" = "go" ] && [ -d "$HOME/go" ]; then
+        echo "  Note: ~/go (module cache, installed binaries) is kept"
+      fi
+      if [ "$tool" = "gh" ] && [ -d "$HOME/.config/gh" ]; then
+        echo "  Note: ~/.config/gh (login, config) is kept"
+      fi
+      echo ""
+    fi
+  done
 
   # Last: removing Homebrew bash breaks later `bash .../setup.sh` calls,
   # since `bash` is already resolved to the Homebrew path in this shell

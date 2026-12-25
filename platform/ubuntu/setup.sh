@@ -146,6 +146,14 @@ install_ubuntu() {
     bash "$SCRIPT_DIR/docker.sh" install
   fi
 
+  local tool
+  for tool in just go helm crane gh; do
+    if should_install_component "$tool"; then
+      bash "$SCRIPT_DIR/cli-tools.sh" install "$tool"
+      echo ""
+    fi
+  done
+
   echo "========================================"
   echo "  ✓ Ubuntu Setup Complete!"
   echo "========================================"
@@ -252,6 +260,14 @@ uninstall_ubuntu() {
   if should_install_component "docker"; then
     bash "$SCRIPT_DIR/docker.sh" uninstall
   fi
+
+  local tool
+  for tool in just go helm crane gh; do
+    if should_install_component "$tool"; then
+      bash "$SCRIPT_DIR/cli-tools.sh" uninstall "$tool"
+      echo ""
+    fi
+  done
 
   echo "========================================"
   echo "  ✓ Ubuntu Uninstall Complete!"

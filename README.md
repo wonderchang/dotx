@@ -16,7 +16,7 @@ curl -fsSL https://raw.githubusercontent.com/wonderchang/dotx/main/install.sh | 
 |---|---|---|
 | **Your own workstation** (Mac or Ubuntu desktop) | `./bootstrap.sh` | the shell experience + Node, Python and Rust toolchains, Claude Code with personal instructions, powerline fonts, iTerm2 profile on macOS, GitHub over SSH |
 | **A server, a container, WSL, a colleague's box** | `./bootstrap.sh minimal` | the shell experience only: vim, git, tmux, htop, bash. Plain tmux theme, no fonts, no toolchains, no signing key, clones stay on HTTPS |
-| **A workstation that also does cloud / VM / container work** | `./bootstrap.sh all` or `./bootstrap.sh basic gcloud docker` | everything above plus gcloud, aws, lima and docker |
+| **A workstation that also does cloud / VM / container work** | `./bootstrap.sh all` or `./bootstrap.sh basic gcloud docker` | everything above plus gcloud, aws, lima, docker, just, go, helm, crane and gh (`all`), or only the ones you name |
 | **Just one tool** | `./bootstrap.sh tmux` | that component only, in whatever profile the machine already has |
 | **Checking first** | `./bootstrap.sh --dry-run …` | the full plan, nothing changed |
 | **Leaving** | `./bootstrap.sh --uninstall` | your original files back, only the packages dotx installed removed |
@@ -95,10 +95,11 @@ Never installed by a bare `./bootstrap.sh`; `all` includes them.
 | `aws` | Homebrew `awscli` (v2) | official AWS zip installer into `~/.local/aws-cli`, no sudo | Ubuntu's own `awscli` package is still v1 on 22.04 |
 | `lima` | Homebrew `lima` (Virtualization.framework) | latest GitHub release tarball into `~/.local/lima`, QEMU from APT | no Lima package in Ubuntu; the version comes from the release redirect, no API call |
 | `docker` | colima (rootful dockerd in a Lima VM) + Homebrew docker CLI, compose, buildx, credential helper | Docker's APT repo: Engine, CLI, containerd, compose and buildx plugins; your user joins the `docker` group | Docker Desktop needs sudo at install, a click-through first launch and a licence for larger companies; Lima's docker template is rootless |
+| `just`, `go`, `helm`, `crane`, `gh` | Homebrew formula of the same name | latest official release tarball into `~/.local/<tool>`, commands symlinked into `~/.local/bin`, no sudo | Ubuntu's packages lag upstream (just, go, gh) or do not exist (helm, crane); five separate components, so take only what you need |
 
-Bash completion for all four is registered by `.bashrc`. Your credentials and
+Bash completion for `gcloud`, `aws`, `lima` and `docker` is registered by `.bashrc`. Your credentials and
 data are never removed: `~/.config/gcloud` (only the virtualenv goes),
-`~/.aws`, `~/.lima` (the uninstall warns when VMs exist), Docker images and
+`~/.aws`, `~/go`, `~/.config/gh`, `~/.lima` (the uninstall warns when VMs exist), Docker images and
 volumes, and a colima profile or `~/.docker/config.json` that existed before
 dotx. On macOS a colima VM is created only when none exists and is not started
 at login (the run prints how); size it with `DOTX_COLIMA_CPU/MEMORY/DISK`.
@@ -154,7 +155,7 @@ database without a VM.
 ./bootstrap.sh                     # the tier this machine was set up with (basic on a new one)
 ./bootstrap.sh minimal             # shell experience only, minimal profile
 ./bootstrap.sh basic               # workstation, full profile
-./bootstrap.sh all                 # workstation + gcloud aws lima docker
+./bootstrap.sh all                 # workstation + every optional component
 ./bootstrap.sh basic gcloud        # workstation + gcloud
 ./bootstrap.sh vim git tmux        # just these, current profile kept
 ./bootstrap.sh --dry-run all       # preview any of the above
@@ -189,7 +190,7 @@ bootstrap.sh              entry point: mode, dry-run, tier, profile
 install.sh                curl | bash wrapper around it
 common/<component>/       cross-platform config + setup.sh (install/uninstall)
 platform/macos/           Homebrew, shell switch, iTerm2, docker (colima)
-platform/ubuntu/          APT, gcloud/aws/lima/docker installers
+platform/ubuntu/          APT, gcloud/aws/lima/docker installers, cli-tools (just/go/helm/crane/gh)
 utils/                    platform detection, tiers + profile, sudo-once, symlinks
 tests/                    end-to-end run in a Lima Ubuntu VM, APT state unit test
 ```
