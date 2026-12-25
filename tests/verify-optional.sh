@@ -41,8 +41,8 @@ check "user in docker group"   bash -c 'id -nG "$USER" | tr " " "\n" | grep -qx 
 check "daemon reachable via the docker group (sg, no re-login)" sg docker -c "docker info"
 check "login shell registers docker completion" bash -c 'env -i HOME=$HOME TERM=xterm USER=$USER bash -lc "complete -p docker" | grep -q docker'
 
-echo "--- just, go, helm, crane (release tarballs, user-level)"
-for t in just go helm crane; do
+echo "--- just, go, helm, crane, gh (release tarballs, user-level)"
+for t in just go helm crane gh; do
   check "$t symlink into ~/.local/$t" bash -c "readlink ~/.local/bin/$t | grep -q \"^$HOME/.local/$t/\""
   check "$t marker" test -f ~/.local/state/dotx/$t-installed
 done
@@ -52,6 +52,7 @@ check "gofmt symlink" test -L ~/.local/bin/gofmt
 check "go compiles through the symlink (GOROOT found)" bash -c 'd=$(mktemp -d) && printf "package main\nimport \"fmt\"\nfunc main(){fmt.Println(42)}\n" > "$d/m.go" && [ "$(~/.local/bin/go run "$d/m.go")" = 42 ]'
 check "helm runs"     ~/.local/bin/helm version --short
 check "crane runs"    ~/.local/bin/crane version
+check "gh runs"       ~/.local/bin/gh --version
 
 echo "RESULT optional: $fail failure(s)"
 exit $fail

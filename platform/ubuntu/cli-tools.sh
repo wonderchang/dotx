@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # platform/ubuntu/cli-tools.sh
-# just, go, helm and crane from their official release tarballs, into the
+# just, go, helm, crane and gh from their official release tarballs, into the
 # user's home
 #
 # Usage:
-#   bash cli-tools.sh install   just|go|helm|crane
-#   bash cli-tools.sh uninstall just|go|helm|crane
+#   bash cli-tools.sh install   just|go|helm|crane|gh
+#   bash cli-tools.sh uninstall just|go|helm|crane|gh
 #
 # Notes:
-#   - Ubuntu's own packages lag upstream (just, golang-go) or do not exist
-#     (helm, crane), and all four projects publish static Linux builds, so
+#   - Ubuntu's own packages lag upstream (just, golang-go, gh) or do not exist
+#     (helm, crane), and all five projects publish static Linux builds, so
 #     there is one install path: unpack the latest release into
 #     ~/.local/<tool> and symlink its commands into ~/.local/bin (already on
 #     PATH via .bashrc). No sudo, no APT packages.
@@ -17,8 +17,8 @@
 #     A C compiler is only needed for cgo; `./bootstrap.sh rust` or `pyenv`
 #     brings build-essential.
 #   - Uninstall removes a tool only when dotx installed it (utils/marker.sh).
-#     ~/go (GOPATH: module cache, `go install` binaries), Helm's repositories
-#     and registry credentials are never touched.
+#     ~/go (GOPATH: module cache, `go install` binaries), ~/.config/gh (login),
+#     Helm's repositories and registry credentials are never touched.
 
 set -eu
 
@@ -38,6 +38,7 @@ github_latest_tag() {
 tool_commands() {
   case "$1" in
     go) echo "bin/go bin/gofmt" ;;
+    gh) echo "bin/gh" ;;
     *)  echo "$1" ;;
   esac
 }
@@ -48,6 +49,7 @@ tool_version() {
     go)    "$2" version ;;
     helm)  "$2" version --short ;;
     crane) "$2" version ;;
+    gh)    "$2" --version | sed -n 1p ;;
   esac
 }
 
@@ -84,6 +86,11 @@ resolve_release() {
       [ "$machine" = "aarch64" ] && machine=arm64
       tag=$(github_latest_tag google/go-containerregistry)
       URL="https://github.com/google/go-containerregistry/releases/download/$tag/go-containerregistry_Linux_$machine.tar.gz"
+      ;;
+    gh)
+      tag=$(github_latest_tag cli/cli)
+      URL="https://github.com/cli/cli/releases/download/$tag/gh_${tag#v}_linux_$goarch.tar.gz"
+      STRIP=1
       ;;
   esac
 }
@@ -167,6 +174,9 @@ uninstall_tool() {
   if [ "$tool" = "go" ] && [ -d "$HOME/go" ]; then
     echo "  Note: ~/go (module cache, installed binaries) is kept"
   fi
+  if [ "$tool" = "gh" ] && [ -d "$HOME/.config/gh" ]; then
+    echo "  Note: ~/.config/gh (login, config) is kept"
+  fi
 }
 
 # Execute based on mode
@@ -174,7 +184,7 @@ MODE="${1:-install}"
 TOOL="${2:-}"
 
 case "$TOOL" in
-  just|go|helm|crane) ;;
+  just|go|helm|crane|gh) ;;
   *)
     echo "Unknown tool: $TOOL"
     exit 1

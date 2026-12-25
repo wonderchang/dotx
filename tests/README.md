@@ -20,7 +20,7 @@ or `common/`.
 | Script | Runs after | Checks |
 |---|---|---|
 | `verify-basic.sh` | `./bootstrap.sh` | symlinks (incl. `~/.gitconfig.local`), packages, tools, a clean login shell, tmux config, prompt, profile recorded as full |
-| `verify-optional.sh` | `./bootstrap.sh all` | gcloud APT repo, aws installer, lima tarball + QEMU, docker, completions, just/go/helm/crane tarballs |
+| `verify-optional.sh` | `./bootstrap.sh all` | gcloud APT repo, aws installer, lima tarball + QEMU, docker, completions, just/go/helm/crane/gh tarballs |
 | `verify-minimal.sh` | `./bootstrap.sh minimal` | the five minimal components, plain tmux theme in effect, no fonts / toolchains / `~/.gitconfig.local`, commits work without a signing key, profile recorded as minimal |
 | `verify-clean.sh` | `./bootstrap.sh --uninstall ...` | everything dotx made is gone, `~/.bashrc` is the original, no package that was on the image is missing |
 

@@ -147,7 +147,7 @@ install_ubuntu() {
   fi
 
   local tool
-  for tool in just go helm crane; do
+  for tool in just go helm crane gh; do
     if should_install_component "$tool"; then
       bash "$SCRIPT_DIR/cli-tools.sh" install "$tool"
       echo ""
@@ -262,7 +262,7 @@ uninstall_ubuntu() {
   fi
 
   local tool
-  for tool in just go helm crane; do
+  for tool in just go helm crane gh; do
     if should_install_component "$tool"; then
       bash "$SCRIPT_DIR/cli-tools.sh" uninstall "$tool"
       echo ""
