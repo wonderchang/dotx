@@ -12,7 +12,8 @@
 #
 # Components:
 #   basic ones (vim, git, tmux, htop, bash, nvm, pyenv, pipx, uv, rust, claude) are installed
-#   by default; optional ones (gcloud, aws, lima, docker) only when named.
+#   by default; optional ones (gcloud, aws, lima, docker, just,
+#   go, helm, crane) only when named.
 #   `minimal` = vim git tmux htop bash with the stylish parts turned off,
 #   `all` = basic + optional. See utils/components.sh.
 
@@ -141,6 +142,10 @@ while [[ $# -gt 0 ]]; do
       echo "  aws         AWS CLI v2"
       echo "  lima        Lima: Linux virtual machines"
       echo "  docker      Docker (colima on macOS, Docker Engine on Ubuntu)"
+      echo "  just        just command runner"
+      echo "  go          Go toolchain"
+      echo "  helm        Helm, the Kubernetes package manager"
+      echo "  crane       crane: inspect and copy container images"
       echo ""
       echo "Selection keywords:"
       echo "  basic       The basic components"
