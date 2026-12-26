@@ -33,6 +33,8 @@ check "claude skill gcloud-reauth" link_to ~/.claude/skills/gcloud-reauth "$DOTX
 check "claude-work skill gcloud-reauth" link_to ~/.claude-work/skills/gcloud-reauth "$DOTX_DIR"/common/claude/skills/gcloud-reauth
 check "claude skill spin-off" link_to ~/.claude/skills/spin-off "$DOTX_DIR"/common/claude/skills/spin-off
 check "claude-work skill spin-off" link_to ~/.claude-work/skills/spin-off "$DOTX_DIR"/common/claude/skills/spin-off
+check "claude skill pr-followthrough" link_to ~/.claude/skills/pr-followthrough "$DOTX_DIR"/common/claude/skills/pr-followthrough
+check "claude-work skill pr-followthrough" link_to ~/.claude-work/skills/pr-followthrough "$DOTX_DIR"/common/claude/skills/pr-followthrough
 check "claude hook asks on rm -rf" bash -c 'echo "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"rm -rf x\"}}" | ~/.claude/hooks/guard-destructive.sh | grep -q "\"ask\""'
 check "no .tmux.conf.plain (full profile)" bash -c '[ ! -e ~/.tmux.conf.plain ] && [ ! -L ~/.tmux.conf.plain ]'
 check "profile file says full" bash -c '[ "$(cat ~/.local/state/dotx/profile)" = full ]'
