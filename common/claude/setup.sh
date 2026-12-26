@@ -17,8 +17,10 @@
 # (settings.json, history, sessions, plugins) and is never replaced. A
 # `claude` that was on the machine before dotx is left alone on both
 # install and uninstall: the binary is removed only when the marker
-# ~/.local/state/dotx/claude-installed says dotx put it there. Skills and
-# output styles can be added later as further symlinks.
+# ~/.local/state/dotx/claude-installed says dotx put it there. Each skill in
+# common/claude/skills/ is linked as <config dir>/skills/<name>, one link per
+# skill: Claude Code keeps its own skills (synced/, .trash) in the same
+# directory, so the directory itself is never replaced.
 #
 # Two logins, one person: ~/.claude is the personal account, ~/.claude-work
 # the company one (`claude-work` alias in common/bash/.bashrc sets
@@ -143,6 +145,24 @@ uninstall_hook_from() {  # uninstall_hook_from <config dir>
   [ "${DRY_RUN:-false}" = "true" ] || rmdir "$dir/hooks" 2>/dev/null || true
 }
 
+install_skills_in() {  # install_skills_in <config dir>
+  local skill
+  ensure_dir "$1/skills"
+  for skill in "$SCRIPT_DIR"/skills/*/; do
+    skill="${skill%/}"
+    create_symlink "$skill" "$1/skills/$(basename "$skill")"
+  done
+}
+
+uninstall_skills_from() {  # uninstall_skills_from <config dir>
+  local skill
+  for skill in "$SCRIPT_DIR"/skills/*/; do
+    skill="${skill%/}"
+    remove_symlink "$1/skills/$(basename "$skill")"
+  done
+  [ "${DRY_RUN:-false}" = "true" ] || rmdir "$1/skills" 2>/dev/null || true
+}
+
 remove_ccrc() {  # remove_ccrc <hub dir>: unlink CLAUDE.md, drop the dir if empty
   remove_symlink "$1/CLAUDE.md"
   [ "${DRY_RUN:-false}" = "true" ] || rmdir "$1" 2>/dev/null || true
@@ -203,8 +223,9 @@ install_claude_setup() {
     create_symlink "$SCRIPT_DIR/CLAUDE.md" "$dir/CLAUDE.md"
     create_symlink "$SCRIPT_DIR/rules" "$dir/rules"
     install_hook_in "$dir"
+    install_skills_in "$dir"
   done
-  echo "✓ Claude Code instructions and safety hook linked"
+  echo "✓ Claude Code instructions, safety hook and skills linked"
 
   echo "Linking the Remote Control hub instructions into $CCRC_DIR..."
   if [ -n "$CCRC_STORED" ] && [ "$CCRC_STORED" != "$CCRC_DIR" ]; then
@@ -227,6 +248,7 @@ uninstall_claude_setup() {
   [ "${DRY_RUN:-false}" = "true" ] || rm -f "$CCRC_STATE"
   for dir in $(claude_config_dirs); do
     uninstall_hook_from "$dir"
+    uninstall_skills_from "$dir"
     remove_symlink "$dir/rules"
     remove_symlink "$dir/CLAUDE.md"
   done
