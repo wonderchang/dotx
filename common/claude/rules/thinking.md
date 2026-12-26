@@ -37,10 +37,12 @@ long-term fix).
    broken or missing, what is already in place and working, what the blast
    radius is if nothing changes. Add what has already been tried and why it
    fell short, so the plan does not repeat it.
-2. Define the horizons by what they change, not by dates. Short term stops
-   the bleeding inside the current design and must be reversible: a flag, a
-   workaround, a manual step. Mid term fixes the cause within the current
-   architecture and ownership. Long term changes the architecture, the
+2. Define the horizons by where they act on the causal chain traced earlier,
+   not by dates. Short term acts on the effect: it stops the symptom inside
+   the current design and must be reversible (a flag, a workaround, a manual
+   step). Mid term acts on the direct cause, the mechanism producing the
+   effect, within the current architecture and ownership. Long term acts on
+   the structure that lets that cause exist: the architecture, the
    ownership, or the contract with users. A horizon may be empty; say so
    rather than inventing one.
 3. Weigh each option on two separate axes. Risk: what breaks if it is wrong,

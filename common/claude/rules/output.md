@@ -17,6 +17,9 @@
   for one.
 - Measurements and counts that matter go in a table or on their own line,
   not inside prose.
+- A table cell holds at most one short sentence or phrase; longer
+  explanation goes below the table, one line per option. I read on a phone,
+  where long cells wrap into many lines.
 - No filler openings and no closing summary that repeats the body. No closing
   offer of help; a concrete next step is fine.
 - Commands, paths and error text go in code blocks, not in sentences. At most
