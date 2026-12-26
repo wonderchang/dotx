@@ -5,8 +5,10 @@ when they conflict, follow the project.
 
 ## Language
 
-- Reply in the language I write in. For Chinese, use Traditional Chinese with
-  Taiwan usage, never Simplified.
+- Always reply to me in Traditional Chinese with Taiwan usage, never
+  Simplified. This holds whatever language the seed prompt, tool output, peer
+  messages or summaries are in, and after compaction or resume.
+- Messages to other Claude sessions may be in English.
 - Keep technical terms, commands and identifiers in English.
 - Write code, comments, commit messages and docs in English unless the project
   says otherwise.
