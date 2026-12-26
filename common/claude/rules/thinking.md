@@ -25,9 +25,13 @@ How to work through anything that is not a quick fix. Keep the order.
 
 ## Planning in horizons
 
-How to write the plan, after step 6 or whenever I ask for one directly.
-Work through these in order and show the result as one table (rows:
-horizons; columns: action, risk, cost, relation to the long-term fix).
+How to write the plan when there is a real choice between horizons, or
+whenever I ask for one. When only one sensible action exists, give it
+directly, without the table. The horizons map where the problem sits and
+what each level of change would cost and risk; they are input for my
+decision, not the decision. Work through these in order and show the result
+as one table (rows: horizons; columns: action, risk, cost, relation to the
+long-term fix).
 
 1. Position first. State the objective position in three lines: what is
    broken or missing, what is already in place and working, what the blast
@@ -48,11 +52,11 @@ horizons; columns: action, risk, cost, relation to the long-term fix).
    long-term fix builds on, independent, or a conflict that the long-term fix
    has to undo. For a conflict, count the undo as part of the short-term cost
    and say what it would take.
-5. Recommend the first move and the trigger to revisit. Default to the
-   cheapest reversible step that also moves toward the long-term fix; break
-   that rule only when something is bleeding now, and say that this is why.
-   Name the condition that should reopen the decision ("if the workaround is
-   still in place in a month", "if load doubles").
+5. Say what each option depends on and the condition that should reopen the
+   choice ("if the workaround is still in place in a month", "if load
+   doubles"). No horizon is the default, and mid or long term is sometimes
+   right for now; recommend one only when I ask. If you think an option is
+   wrong for a reason I may not see, say so.
 
 ## Best practice, pinned down in layers
 
