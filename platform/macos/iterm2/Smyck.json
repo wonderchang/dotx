@@ -116,6 +116,7 @@
         "Green Component": 0.25479039549827576
       },
       "Rewritable": false,
+      "Show Rich Tab Content": true,
       "Ansi 0 Color": {
         "Green Component": 0,
         "Blue Component": 0,
