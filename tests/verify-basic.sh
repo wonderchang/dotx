@@ -29,6 +29,8 @@ check "claude-work (company account) CLAUDE.md" link_to ~/.claude-work/CLAUDE.md
 check "claude-work rules/" link_to ~/.claude-work/rules "$DOTX_DIR"/common/claude/rules
 check "claude-work hook registered" bash -c 'python3 -c "import json,sys,os; s=json.load(open(os.path.expanduser(\"~/.claude-work/settings.json\"))); sys.exit(0 if any(h[\"command\"].endswith(\"/hooks/guard-destructive.sh\") for e in s[\"hooks\"][\"PreToolUse\"] for h in e[\"hooks\"]) else 1)"'
 check "ccrc CLAUDE.md"   link_to ~/ccrc/CLAUDE.md "$DOTX_DIR"/common/claude/ccrc/CLAUDE.md
+check "claude skill gcloud-reauth" link_to ~/.claude/skills/gcloud-reauth "$DOTX_DIR"/common/claude/skills/gcloud-reauth
+check "claude-work skill gcloud-reauth" link_to ~/.claude-work/skills/gcloud-reauth "$DOTX_DIR"/common/claude/skills/gcloud-reauth
 check "claude hook asks on rm -rf" bash -c 'echo "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"rm -rf x\"}}" | ~/.claude/hooks/guard-destructive.sh | grep -q "\"ask\""'
 check "no .tmux.conf.plain (full profile)" bash -c '[ ! -e ~/.tmux.conf.plain ] && [ ! -L ~/.tmux.conf.plain ]'
 check "profile file says full" bash -c '[ "$(cat ~/.local/state/dotx/profile)" = full ]'
