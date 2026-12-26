@@ -236,6 +236,14 @@ commit.
   with `gh pr view`, check that the worktree has no uncommitted changes, and
   ask before exiting the session and running `git worktree remove "$wt"`.
 
+Sweep, when the user asks for status and when an idle check comes up
+naturally: for every PR review session (`_<host>-<repo>-pr<N>`, also
+`pr127-128` for several PRs), run `gh pr view <N> --json state` for each PR
+in its name. List the sessions whose PRs are all merged or closed, with
+whether the worktree is clean (`git -C "$wt" status --porcelain`), and ask
+once: 「全收？」. Close only on the user's typed confirmation, with the
+checks above for each one.
+
 ## Worktrees isolate files, not resources
 
 Two sessions in the same repo do not overwrite each other's files, but they
